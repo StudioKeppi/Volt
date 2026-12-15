@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/wheel-integrity.yml'
+      - 'audit/inspect_wheels.py'
+      - 'audit/wheel-candidates.json'
 permissions:
   contents: read
 jobs:
