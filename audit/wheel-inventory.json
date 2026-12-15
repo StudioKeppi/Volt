@@ -1,0 +1,453 @@
+{
+  "status": "integrity verified only; not approved for packaging or installation",
+  "run_id": 49458284481,
+  "packages": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "files": 13,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "altgraph-0.17.5.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "bleak",
+      "version": "3.1.0",
+      "sha256": "3cb08e03039f6e477c276252540416b287d4e3de63a86732780ff93a2f6e73ef",
+      "files": 66,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "bleak-3.1.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "comtypes",
+      "version": "1.4.17",
+      "sha256": "4e0a221dde2c589b82977bed802efd71cd5eb67a380347b732e02735e597f586",
+      "files": 157,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "comtypes-1.4.17.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "hidapi",
+      "version": "0.16.0",
+      "sha256": "8daa2c3d6536acaa31b996afa63f024776cf1834b174360fd3aadf521a47e9ab",
+      "files": 9,
+      "native_files": [
+        "hid.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": [
+        "hidapi-0.16.0.dist-info/licenses/LICENSE-bsd.txt",
+        "hidapi-0.16.0.dist-info/licenses/LICENSE-gpl3.txt",
+        "hidapi-0.16.0.dist-info/licenses/LICENSE-orig.txt",
+        "hidapi-0.16.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "files": 29,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "packaging/licenses/__init__.py",
+        "packaging/licenses/_spdx.py",
+        "packaging-26.4.dist-info/licenses/LICENSE",
+        "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.4.dist-info/licenses/LICENSE.BSD"
+      ]
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "files": 11,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "pefile-2024.8.26.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+      "files": 120,
+      "native_files": [
+        "PIL/_avif.cp314-win_amd64.pyd",
+        "PIL/_imaging.cp314-win_amd64.pyd",
+        "PIL/_imagingcms.cp314-win_amd64.pyd",
+        "PIL/_imagingft.cp314-win_amd64.pyd",
+        "PIL/_imagingmath.cp314-win_amd64.pyd",
+        "PIL/_imagingmorph.cp314-win_amd64.pyd",
+        "PIL/_imagingtk.cp314-win_amd64.pyd",
+        "PIL/_webp.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": [
+        "pillow-13.0.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "files": 513,
+      "native_files": [
+        "pip/_vendor/distlib/t32.exe",
+        "pip/_vendor/distlib/t64-arm.exe",
+        "pip/_vendor/distlib/t64.exe",
+        "pip/_vendor/distlib/w32.exe",
+        "pip/_vendor/distlib/w64-arm.exe",
+        "pip/_vendor/distlib/w64.exe"
+      ],
+      "startup_files": [],
+      "license_files": [
+        "pip/_vendor/cachecontrol/LICENSE.txt",
+        "pip/_vendor/certifi/LICENSE",
+        "pip/_vendor/distlib/LICENSE.txt",
+        "pip/_vendor/distro/LICENSE",
+        "pip/_vendor/idna/LICENSE.md",
+        "pip/_vendor/msgpack/COPYING",
+        "pip/_vendor/packaging/LICENSE",
+        "pip/_vendor/packaging/LICENSE.APACHE",
+        "pip/_vendor/packaging/LICENSE.BSD",
+        "pip/_vendor/packaging/licenses/__init__.py",
+        "pip/_vendor/packaging/licenses/_spdx.py",
+        "pip/_vendor/pkg_resources/LICENSE",
+        "pip/_vendor/platformdirs/LICENSE",
+        "pip/_vendor/pygments/LICENSE",
+        "pip/_vendor/pyproject_hooks/LICENSE",
+        "pip/_vendor/requests/LICENSE",
+        "pip/_vendor/resolvelib/LICENSE",
+        "pip/_vendor/rich/LICENSE",
+        "pip/_vendor/tomli/LICENSE",
+        "pip/_vendor/tomli_w/LICENSE",
+        "pip/_vendor/truststore/LICENSE",
+        "pip/_vendor/urllib3/LICENSE.txt",
+        "pip-26.3.1.dist-info/licenses/AUTHORS.txt",
+        "pip-26.3.1.dist-info/licenses/LICENSE.txt",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+        "pip-26.3.1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+      "files": 16,
+      "native_files": [
+        "psutil/_psutil_windows.pyd"
+      ],
+      "startup_files": [],
+      "license_files": [
+        "psutil-7.2.2.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "pycaw",
+      "version": "20260927",
+      "sha256": "d5b162a87536956af8dfa0fc53b1c77870a30706445ffd7f92a2ed184f65ddf4",
+      "files": 21,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "pycaw-20260927.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "files": 571,
+      "native_files": [
+        "PyInstaller/bootloader/Windows-64bit-intel/run.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/run_d.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw.exe",
+        "PyInstaller/bootloader/Windows-64bit-intel/runw_d.exe"
+      ],
+      "startup_files": [],
+      "license_files": [
+        "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt"
+      ]
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "files": 729,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pystray",
+      "version": "0.19.5",
+      "sha256": "a0c2229d02cf87207297c22d86ffc57c86c227517b038c0d3c59df79295ac617",
+      "files": 20,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "pystray-0.19.5.dist-info/COPYING",
+        "pystray-0.19.5.dist-info/COPYING.LGPL"
+      ]
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "files": 39,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "files": 348,
+      "native_files": [
+        "setuptools/cli-32.exe",
+        "setuptools/cli-64.exe",
+        "setuptools/cli-arm64.exe",
+        "setuptools/cli.exe",
+        "setuptools/gui-32.exe",
+        "setuptools/gui-64.exe",
+        "setuptools/gui-arm64.exe",
+        "setuptools/gui.exe"
+      ],
+      "startup_files": [
+        "distutils-precedence.pth"
+      ],
+      "license_files": [
+        "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging/licenses/__init__.py",
+        "setuptools/_vendor/packaging/licenses/_spdx.py",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "setuptools/config/NOTICE",
+        "setuptools/config/_validate_pyproject/NOTICE",
+        "setuptools-84.2.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "files": 6,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "six-1.17.0.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "files": 5,
+      "native_files": [],
+      "startup_files": [],
+      "license_files": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "winrt-runtime",
+      "version": "3.2.1",
+      "sha256": "e36e587ab5fd681ee472cd9a5995743f75107a1a84d749c64f7e490bc86bc814",
+      "files": 15,
+      "native_files": [
+        "winrt/_winrt.cp314-win_amd64.pyd",
+        "winrt/msvcp140.dll"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth",
+      "version": "3.2.1",
+      "sha256": "3295d932cc93259d5ccb23a41e3a3af4c78ce5d6a6223b2b7638985f604fa34c",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_devices_bluetooth.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.Advertisement",
+      "version": "3.2.1",
+      "sha256": "d102f3fac64fde32332e370969dfbc6f37b405d8cc055d9da30d14d07449a3c2",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_devices_bluetooth_advertisement.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.Background",
+      "version": "3.2.1",
+      "sha256": "491b1ba35ab6bcd7bd150ccc752c9c80eab7e8b8975e74975416105c71357856",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_devices_bluetooth_background.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.GenericAttributeProfile",
+      "version": "3.2.1",
+      "sha256": "13786a5853a933de140d456cd818696e1121c7c296ae7b7af262fc5d2cffb851",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_devices_bluetooth_genericattributeprofile.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.Rfcomm",
+      "version": "3.2.1",
+      "sha256": "356b9a3e79da980ccdcf4858103bb922664a985e1bfe552d4317cc6e855b5bc9",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_devices_bluetooth_rfcomm.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Devices.Enumeration",
+      "version": "3.2.1",
+      "sha256": "0da1ddb8285d97a6775c36265d7157acf1bbcb88bcc9a7ce9a4549906c822472",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_devices_enumeration.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Devices.Radios",
+      "version": "3.2.1",
+      "sha256": "6a8413e586fe597c6849607885cca7e0549da33ae5699165d11f7911534c6eaf",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_devices_radios.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Foundation",
+      "version": "3.2.1",
+      "sha256": "a22a7ebcec0d262e60119cff728f32962a02df60471ded8b2735a655eccc0ef5",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_foundation.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Foundation.Collections",
+      "version": "3.2.1",
+      "sha256": "d4cfece7e9c0ead2941e55a1da82f20d2b9c8003bb7a8853bb7f999b539f80a4",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_foundation_collections.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Security.Cryptography",
+      "version": "3.2.1",
+      "sha256": "8f1c0840d9d2a574f248b12c9d7ef3060417f544c38a30c95972e37bf0befd0c",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_security_cryptography.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Storage",
+      "version": "3.2.1",
+      "sha256": "f4f1fff7846f934f53b4cdc7089faa6d21ced9bc993215e95c4fcc716da851e7",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_storage.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.Storage.Streams",
+      "version": "3.2.1",
+      "sha256": "3c5bf41d725369b9986e6d64bad7079372b95c329897d684f955d7028c7f27a0",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_storage_streams.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    },
+    {
+      "name": "winrt-Windows.System",
+      "version": "3.2.1",
+      "sha256": "579f69ae1be85b81aaed238d45cacdc41e7f4c9fc86c906260c423c24136c6e9",
+      "files": 8,
+      "native_files": [
+        "winrt/_winrt_windows_system.cp314-win_amd64.pyd"
+      ],
+      "startup_files": [],
+      "license_files": []
+    }
+  ]
+}
