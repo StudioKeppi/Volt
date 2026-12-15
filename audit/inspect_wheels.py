@@ -1,6 +1,7 @@
 """Static wheel integrity/inventory check; never import or install reviewed packages."""
 import base64
 import csv
+from email.parser import BytesParser
 import hashlib
 import io
 import json
@@ -11,6 +12,8 @@ import zipfile
 from urllib.parse import urlsplit
 
 manifest = json.loads(pathlib.Path("audit/wheel-candidates.json").read_text(encoding="utf-8"))
+vendored = []
+review_notes = []
 for item in manifest["packages"]:
     name, version = item["name"], item["version"]
     with urllib.request.urlopen(f"https://pypi.org/pypi/{name}/{version}/json", timeout=30) as response:
@@ -73,6 +76,46 @@ for item in manifest["packages"]:
         native = [n for n in names if n.lower().endswith((".exe",".dll",".pyd",".so",".sys"))]
         startup = [n for n in names if n.lower().endswith(".pth") or n.rsplit("/",1)[-1] in {"sitecustomize.py","usercustomize.py"}]
         license_files = [n for n in names if re.search(r"(^|/)(licenses?/|licen[cs]e[^/]*$|copying[^/]*$|notice[^/]*$)",n,re.I)]
+        # Review nested package metadata as well as outer wheel pins.
+        for n in names:
+            if n.endswith(".dist-info/METADATA") and n.count("/") > 1:
+                m = BytesParser().parsebytes(z.read(n), headersonly=True)
+                vn, vv = m.get("Name"), m.get("Version")
+                if not vn or not vv:
+                    raise ValueError(f"Missing nested package identity: {name}: {n}")
+                vendored.append({"parent":name,"name":vn,"version":vv,"path":n})
+        for n in native:
+            b = z.read(n)
+            print(json.dumps({"parent":name,"native":n,"sha256":hashlib.sha256(b).hexdigest(),"size":len(b),"pe_magic":b[:2]==b"MZ"}))
+        for n in startup:
+            b = z.read(n)
+            if len(b)>65536:
+                raise ValueError(f"Oversized startup file: {n}")
+            print(json.dumps({"parent":name,"startup":n,"sha256":hashlib.sha256(b).hexdigest(),"text":b.decode("utf-8",errors="replace")}))
+            review_notes.append([name,n,"manual startup review required"])
+        if not license_files:
+            review_notes.append([name,"license files not identified","verify upstream notices"])
         print(json.dumps({"name":name,"version":version,"sha256":item["sha256"],"files":len(names),"native_files":native,"startup_files":startup,"license_files":license_files}, ensure_ascii=True))
 print("Completed static archive integrity check for",len(manifest["packages"]),"wheel candidates")
 print("Integrity is not proof of trust. Native binaries, startup files, licenses and upstream provenance require independent review. No imports or installation performed.")
+
+# Check identifiable bundled dependencies; no package code has been loaded.
+unique = sorted({(v["name"], v["version"]) for v in vendored})
+print("Vendored package inventory:",json.dumps(vendored))
+findings = []
+if unique:
+    req = urllib.request.Request("https://api.osv.dev/v1/querybatch",data=json.dumps({"queries":[{"package":{"name":n,"ecosystem":"PyPI"},"version":v} for n,v in unique]}).encode(),headers={"Content-Type":"application/json","User-Agent":"VOLT-vendored-audit/1"})
+    with urllib.request.urlopen(req,timeout=30) as response:
+        rows = json.load(response)["results"]
+    if len(rows) != len(unique):
+        raise ValueError("Incomplete vendored OSV response")
+    for (n,v),row in zip(unique,rows):
+        ids=[x["id"] for x in row.get("vulns",[])]
+        if ids:
+            findings.append([n,v,ids])
+print("Identified vendored package versions:",len(unique))
+print("Vendored OSV findings:",json.dumps(findings))
+print("Manual review notes:",json.dumps(review_notes))
+print("Native file hashes are inventory, not provenance verification or malware analysis.")
+if findings:
+    raise SystemExit(1)
