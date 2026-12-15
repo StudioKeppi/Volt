@@ -1,0 +1,255 @@
+{
+  "status": "candidate inventory only; not approved for installation or packaging",
+  "source_run": 49457762714,
+  "python": "3.14.10 x64",
+  "packages": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "wheel": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "license": null,
+      "requested": false
+    },
+    {
+      "name": "bleak",
+      "version": "3.1.0",
+      "wheel": "bleak-3.1.0-py3-none-any.whl",
+      "sha256": "3cb08e03039f6e477c276252540416b287d4e3de63a86732780ff93a2f6e73ef",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "comtypes",
+      "version": "1.4.17",
+      "wheel": "comtypes-1.4.17-py3-none-any.whl",
+      "sha256": "4e0a221dde2c589b82977bed802efd71cd5eb67a380347b732e02735e597f586",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "hidapi",
+      "version": "0.16.0",
+      "wheel": "hidapi-0.16.0-cp314-cp314-win_amd64.whl",
+      "sha256": "8daa2c3d6536acaa31b996afa63f024776cf1834b174360fd3aadf521a47e9ab",
+      "license": null,
+      "requested": true
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "wheel": "packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "requested": false
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "wheel": "pefile-2024.8.26-py3-none-any.whl",
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "license": null,
+      "requested": false
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "wheel": "pillow-13.0.0-cp314-cp314-win_amd64.whl",
+      "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+      "license": "MIT-CMU",
+      "requested": true
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "wheel": "pip-26.3.1-py3-none-any.whl",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "wheel": "psutil-7.2.2-cp37-abi3-win_amd64.whl",
+      "sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988",
+      "license": null,
+      "requested": true
+    },
+    {
+      "name": "pycaw",
+      "version": "20260927",
+      "wheel": "pycaw-20260927-py3-none-any.whl",
+      "sha256": "d5b162a87536956af8dfa0fc53b1c77870a30706445ffd7f92a2ed184f65ddf4",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "wheel": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "license": null,
+      "requested": true
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "wheel": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+      "sha256": "20709535dc4e30d19b1767097ce622f40e12c3112b88d084a1289d01f1183f1b",
+      "license": null,
+      "requested": false
+    },
+    {
+      "name": "pystray",
+      "version": "0.19.5",
+      "wheel": "pystray-0.19.5-py2.py3-none-any.whl",
+      "sha256": "a0c2229d02cf87207297c22d86ffc57c86c227517b038c0d3c59df79295ac617",
+      "license": null,
+      "requested": true
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "wheel": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "license": null,
+      "requested": false
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "wheel": "setuptools-84.2.1-py3-none-any.whl",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "license": "MIT",
+      "requested": false
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "wheel": "six-1.17.0-py2.py3-none-any.whl",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "license": null,
+      "requested": true
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "license": "PSF-2.0",
+      "requested": true
+    },
+    {
+      "name": "winrt-runtime",
+      "version": "3.2.1",
+      "wheel": "winrt_runtime-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "e36e587ab5fd681ee472cd9a5995743f75107a1a84d749c64f7e490bc86bc814",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_devices_bluetooth-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "3295d932cc93259d5ccb23a41e3a3af4c78ce5d6a6223b2b7638985f604fa34c",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.Advertisement",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_devices_bluetooth_advertisement-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "d102f3fac64fde32332e370969dfbc6f37b405d8cc055d9da30d14d07449a3c2",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.Background",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_devices_bluetooth_background-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "491b1ba35ab6bcd7bd150ccc752c9c80eab7e8b8975e74975416105c71357856",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.GenericAttributeProfile",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_devices_bluetooth_genericattributeprofile-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "13786a5853a933de140d456cd818696e1121c7c296ae7b7af262fc5d2cffb851",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Devices.Bluetooth.Rfcomm",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_devices_bluetooth_rfcomm-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "356b9a3e79da980ccdcf4858103bb922664a985e1bfe552d4317cc6e855b5bc9",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Devices.Enumeration",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_devices_enumeration-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "0da1ddb8285d97a6775c36265d7157acf1bbcb88bcc9a7ce9a4549906c822472",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Devices.Radios",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_devices_radios-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "6a8413e586fe597c6849607885cca7e0549da33ae5699165d11f7911534c6eaf",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Foundation",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_foundation-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "a22a7ebcec0d262e60119cff728f32962a02df60471ded8b2735a655eccc0ef5",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Foundation.Collections",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_foundation_collections-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "d4cfece7e9c0ead2941e55a1da82f20d2b9c8003bb7a8853bb7f999b539f80a4",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Security.Cryptography",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_security_cryptography-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "8f1c0840d9d2a574f248b12c9d7ef3060417f544c38a30c95972e37bf0befd0c",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Storage",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_storage-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "f4f1fff7846f934f53b4cdc7089faa6d21ced9bc993215e95c4fcc716da851e7",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.Storage.Streams",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_storage_streams-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "3c5bf41d725369b9986e6d64bad7079372b95c329897d684f955d7028c7f27a0",
+      "license": "MIT",
+      "requested": true
+    },
+    {
+      "name": "winrt-Windows.System",
+      "version": "3.2.1",
+      "wheel": "winrt_windows_system-3.2.1-cp314-cp314-win_amd64.whl",
+      "sha256": "579f69ae1be85b81aaed238d45cacdc41e7f4c9fc86c906260c423c24136c6e9",
+      "license": "MIT",
+      "requested": true
+    }
+  ]
+}
