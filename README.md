@@ -1,3 +1,5 @@
+> **Security notice / Aviso de segurança:** Distribution of executable builds is suspended pending investigation of a Microsoft Defender detection (`Trojan:Script/Conteban.A!ml`) involving the 0.7.4 installer. The detection has not been confirmed as a false positive. Do not run or redistribute earlier installers, or bypass security protections. / A distribuição de executáveis está suspensa até esclarecer a detecção. Não execute os instaladores anteriores nem desative proteções.
+
 ![VOLT — Personal Device Control](assets/banner.png)
 
 # VOLT
