@@ -1,0 +1,64 @@
+name: VOLT - Compatibility and full dependency review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dependency-resolution.yml'
+permissions:
+  contents: read
+jobs:
+  resolve-only:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Resolve Windows x64 wheels without installing them
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TOOL_CACHE 'Python'
+          $py = Get-ChildItem $root -Directory | Where-Object Name -Match '^3\.14\.\d+$' | Sort-Object { [version]$_.Name } -Descending | ForEach-Object { Join-Path $_.FullName 'x64\python.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $py) { throw 'Python 3.14 x64 is not preinstalled on this runner. No fallback build is permitted.' }
+          & $py -I -c "import sys, struct; print(sys.version); assert struct.calcsize('P') == 8"
+          if ($LASTEXITCODE -ne 0) { throw 'Unexpected Python environment' }
+          $pins = @(
+            'hidapi==0.16.0','pystray==0.19.5','pillow==13.0.0',
+            'bleak==3.1.0','pycaw==20260927','comtypes==1.4.17',
+            'psutil==7.2.2','pip==26.3.1','six==1.17.0',
+            'typing-extensions==4.16.0','pyinstaller==6.22.3'
+          )
+          $winrt = @('runtime','windows-devices-bluetooth','windows-devices-bluetooth-advertisement','windows-devices-bluetooth-genericattributeprofile','windows-devices-enumeration','windows-devices-radios','windows-foundation','windows-foundation-collections','windows-storage-streams','windows-devices-bluetooth-background','windows-system','windows-storage','windows-security-cryptography','windows-devices-bluetooth-rfcomm')
+          $pins += $winrt | ForEach-Object { "winrt-${_}==3.2.1" }
+          & $py -I -m pip --isolated --disable-pip-version-check install --dry-run --ignore-installed --only-binary=:all: --no-cache-dir --index-url https://pypi.org/simple --report resolution.json @pins
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency resolution failed' }
+          @'
+          import json, pathlib, urllib.request, urllib.parse, re
+          report = json.loads(pathlib.Path("resolution.json").read_text(encoding="utf-8"))
+          records = []
+          for item in report["install"]:
+              meta = item["metadata"]
+              download = item["download_info"]
+              url = urllib.parse.urlsplit(download["url"])
+              digest = download.get("archive_info", {}).get("hashes", {}).get("sha256", "")
+              if url.scheme != "https" or url.hostname != "files.pythonhosted.org" or not url.path.endswith(".whl") or not re.fullmatch("[0-9a-f]{64}", digest) or item.get("is_yanked"):
+                  raise ValueError("Unexpected or unverified wheel candidate: " + meta["name"])
+              records.append((meta["name"], meta["version"]))
+              print(json.dumps({"name":meta["name"],"version":meta["version"],"wheel":url.path.rsplit("/",1)[-1],"sha256":digest,"license":meta.get("license_expression"),"requested":item.get("requested")}, ensure_ascii=True))
+          data = json.dumps({"queries":[{"package":{"name":n,"ecosystem":"PyPI"},"version":v} for n,v in records]}).encode()
+          req = urllib.request.Request("https://api.osv.dev/v1/querybatch",data=data,headers={"Content-Type":"application/json","User-Agent":"VOLT-dependency-review/1"})
+          with urllib.request.urlopen(req,timeout=30) as res:
+              rows=json.load(res)["results"]
+          if len(rows)!=len(records):
+              raise ValueError("Incomplete vulnerability response")
+          findings=[]
+          for (name,version),row in zip(records,rows):
+              ids=[v["id"] for v in row.get("vulns",[])]
+              if ids:
+                  findings.append([name,version,ids])
+          print("Resolved packages:",len(records))
+          print("OSV findings:",json.dumps(findings))
+          print("Resolution only. Not binary inspection, runtime testing, malware analysis, or authorization to compile/distribute.")
+          if findings:
+              raise SystemExit(1)
+          '@ | & $py -I -
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency review found issues or incomplete results' }
