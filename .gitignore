@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.obj
+payload.h
+*.exe
+.venv/
+setup-cache/
+*.log
+manifesto.json
+requirements.lock.txt
