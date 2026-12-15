@@ -1,0 +1,69 @@
+name: VOLT - Dependency audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-metadata:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Review historical package pins (metadata only)
+        shell: pwsh
+        run: |
+          @'
+          import json, urllib.request, urllib.parse, re
+          pins = {
+              "hidapi":"0.16.0", "pystray":"0.19.5", "pillow":"13.0.0",
+              "bleak":"3.1.0", "pycaw":"20260927", "comtypes":"1.4.17",
+              "psutil":"7.2.2", "pip":"26.3.1", "six":"1.17.0",
+              "typing-extensions":"4.16.0"
+          }
+          for name in (
+              "runtime", "windows-devices-bluetooth",
+              "windows-devices-bluetooth-advertisement",
+              "windows-devices-bluetooth-genericattributeprofile",
+              "windows-devices-enumeration", "windows-devices-radios",
+              "windows-foundation", "windows-foundation-collections",
+              "windows-storage-streams", "windows-devices-bluetooth-background",
+              "windows-system", "windows-storage",
+              "windows-security-cryptography", "windows-devices-bluetooth-rfcomm"
+          ):
+              pins["winrt-" + name] = "3.2.1"
+          def fetch(url, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              req = urllib.request.Request(url, data=data, headers={"Content-Type":"application/json", "User-Agent":"VOLT-metadata-audit/1"})
+              with urllib.request.urlopen(req, timeout=20) as res:
+                  return json.load(res)
+          issues = []
+          for name, version in sorted(pins.items()):
+              try:
+                  meta = fetch("https://pypi.org/pypi/" + name + "/" + version + "/json")
+                  info = meta["info"]
+                  if re.sub(r"[-_.]+","-",info["name"]).lower() != name or info["version"] != version:
+                      raise ValueError("Version or name mismatch")
+                  wheels = [f for f in meta["urls"] if f["filename"].endswith(".whl") and not f.get("yanked") and (f["filename"].endswith("win_amd64.whl") or f["filename"].endswith("none-any.whl"))]
+                  print(json.dumps({"package":name,"version":version,"requires_python":info.get("requires_python"),"requires_dist":info.get("requires_dist"),"license":info.get("license_expression"),"windows_or_universal_wheels":[{"filename":f["filename"],"sha256":f["digests"]["sha256"]} for f in wheels]}, ensure_ascii=True))
+                  if not wheels:
+                      issues.append(name + ": no non-yanked x64/universal wheel found")
+              except Exception as exc:
+                  issues.append(name + ": PyPI metadata check failed: " + str(exc))
+          try:
+              result = fetch("https://api.osv.dev/v1/querybatch", {"queries":[{"package":{"name":n,"ecosystem":"PyPI"},"version":pins[n]} for n in sorted(pins)]})
+              rows = result["results"]
+              if len(rows) != len(pins):
+                  raise ValueError("Incomplete OSV response")
+              for n, row in zip(sorted(pins), rows):
+                  vulns = [v["id"] for v in row.get("vulns", [])]
+                  print(n, pins[n], "OSV:", ", ".join(vulns) if vulns else "no known matches returned")
+                  if vulns:
+                      issues.append(n + ": " + ", ".join(vulns))
+          except Exception as exc:
+              issues.append("OSV query failed: " + str(exc))
+          print("Historical package pins checked:", len(pins))
+          print("Findings:", json.dumps(issues))
+          print("Metadata only; no package downloaded or executed. No malware clearance. Transitive resolution, exact wheel compatibility, provenance, license and binary review, and packaging-tool audit still required.")
+          if issues:
+              raise SystemExit(1)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw "Dependency review reported findings or incomplete results" }
