@@ -1,0 +1,30 @@
+{
+  "upstream": "HeyOkay/HaloBattery",
+  "commit": "3c2a07260ee0946879dbf4851939506ee20ef72f",
+  "files": [
+    {
+      "path": "providers/base.py",
+      "upstream_blob_sha": "268ae9fe496cb4b06c1e3e8576112b00b9caa980"
+    },
+    {
+      "path": "providers/hidlist.py",
+      "upstream_blob_sha": "8b219cff6088e1027978c6798423a76b5bbfa6e7"
+    },
+    {
+      "path": "providers/logitech.py",
+      "upstream_blob_sha": "ef2539905ce38749837142287d1c285856961159"
+    },
+    {
+      "path": "providers/jbl.py",
+      "upstream_blob_sha": "28d14f004dd11ef88f46510c947098dd06d999a4"
+    },
+    {
+      "path": "LICENSE",
+      "upstream_blob_sha": "8c2496d251c86078caf347479052f371d816b472"
+    }
+  ],
+  "local_only": [
+    "providers/__init__.py"
+  ],
+  "status": "source candidate only"
+}
