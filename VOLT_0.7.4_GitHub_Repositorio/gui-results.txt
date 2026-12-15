@@ -1,0 +1,5 @@
+GUI: widgets, stale battery, DPI slider, separate audio, automatic Game selection OK
+Requested geometry: 334 682
+GUI: inline preferences, unchanged geometry, no additional toplevel, alert toggle, refresh, Escape, hide/reopen and focus timer OK
+GUI: real-time volume before release, throttle, exact final value, DPI release-only, clickable GitHub profile OK
+GUI: light palette OK

@@ -1,0 +1,3 @@
+# Security
+
+This is an experimental unsigned Windows utility. First installation accesses official package/project sources and vulnerability databases; normal monitoring is designed to work locally. Keep Microsoft Defender and other protections enabled. Compare the installer SHA-256 with the published checksum. A successful checksum or vulnerability database check is not proof that a binary is safe. Do not submit raw logs containing usernames, device identifiers or local paths in public issues. For security reports, contact StudioKeppi via its GitHub profile or use private vulnerability reporting if enabled. Do not post exploitable details publicly before a fix. Full Windows validation and third-party binary audit are pending.

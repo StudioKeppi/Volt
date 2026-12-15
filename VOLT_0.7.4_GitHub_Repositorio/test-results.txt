@@ -1,0 +1,53 @@
+test_absolute_volume (test_volt.Tests.test_absolute_volume) ... ok
+test_alert_preference (test_volt.Tests.test_alert_preference) ... ok
+test_alerts (test_volt.Tests.test_alerts) ... ok
+test_all_dependencies_pinned (test_volt.Tests.test_all_dependencies_pinned) ... ok
+test_allowlist (test_volt.Tests.test_allowlist) ... ok
+test_audio_match (test_volt.Tests.test_audio_match) ... ok
+test_bounded_buffer (test_volt.Tests.test_bounded_buffer) ... ok
+test_cache_retains_last_valid (test_volt.Tests.test_cache_retains_last_valid) ... ok
+test_cache_roundtrip (test_volt.Tests.test_cache_roundtrip) ... ok
+test_charge_suppresses (test_volt.Tests.test_charge_suppresses) ... ok
+test_charging_unknown (test_volt.Tests.test_charging_unknown) ... ok
+test_digest (test_volt.Tests.test_digest) ... ok
+test_direct_critical (test_volt.Tests.test_direct_critical) ... ok
+test_dpi_malformed (test_volt.Tests.test_dpi_malformed) ... ok
+test_dpi_range (test_volt.Tests.test_dpi_range) ... ok
+test_dpi_unsupported (test_volt.Tests.test_dpi_unsupported) ... ok
+test_dpi_validated_readback (test_volt.Tests.test_dpi_validated_readback) ... ok
+test_favorite_dpi (test_volt.Tests.test_favorite_dpi) ... ok
+test_flip_identity (test_volt.Tests.test_flip_identity) ... ok
+test_fragmented (test_volt.Tests.test_fragmented) ... ok
+test_full (test_volt.Tests.test_full) ... ok
+test_headset_age_not_reset_without_new_level (test_volt.Tests.test_headset_age_not_reset_without_new_level) ... ok
+test_invalid_frame (test_volt.Tests.test_invalid_frame) ... ok
+test_invalid_levels (test_volt.Tests.test_invalid_levels) ... ok
+test_live_volume_latest_per_endpoint (test_volt.Tests.test_live_volume_latest_per_endpoint) ... ok
+test_live_volume_preserves_mute_order (test_volt.Tests.test_live_volume_preserves_mute_order) ... ok
+test_main_versions (test_volt.Tests.test_main_versions) ... ok
+test_nearest_dpi (test_volt.Tests.test_nearest_dpi) ... ok
+test_reading_age (test_volt.Tests.test_reading_age) ... ok
+test_reading_timestamp (test_volt.Tests.test_reading_timestamp) ... ok
+test_rearm (test_volt.Tests.test_rearm) ... ok
+test_recovery_bound (test_volt.Tests.test_recovery_bound) ... ok
+test_settings_roundtrip (test_volt.Tests.test_settings_roundtrip) ... ok
+test_stale_no_alert (test_volt.Tests.test_stale_no_alert) ... ok
+test_status_bluetooth_error (test_volt.Tests.test_status_bluetooth_error) ... ok
+test_status_charging (test_volt.Tests.test_status_charging) ... ok
+test_status_headset_waiting (test_volt.Tests.test_status_headset_waiting) ... ok
+test_status_offline_with_cache (test_volt.Tests.test_status_offline_with_cache) ... ok
+test_status_offline_without_cache (test_volt.Tests.test_status_offline_without_cache) ... ok
+test_tool_window_flags (test_volt.Tests.test_tool_window_flags) ... ok
+test_tooltip (test_volt.Tests.test_tooltip) ... ok
+test_tooltip_offline_without_cache (test_volt.Tests.test_tooltip_offline_without_cache) ... ok
+test_tray_unknown_and_stale_visible (test_volt.Tests.test_tray_unknown_and_stale_visible) ... ok
+test_two_frames (test_volt.Tests.test_two_frames) ... ok
+test_urls (test_volt.Tests.test_urls) ... ok
+test_valid_cache (test_volt.Tests.test_valid_cache) ... ok
+test_volume_changes (test_volt.Tests.test_volume_changes) ... ok
+test_zero_real (test_volt.Tests.test_zero_real) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.057s
+
+OK
