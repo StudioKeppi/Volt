@@ -1,0 +1,128 @@
+name: VOLT - Microsoft review candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/microsoft-review-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Fetch exact reviewed source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git init source
+          git -C source remote add origin https://github.com/StudioKeppi/Volt.git
+          git -C source fetch --depth=1 origin 14c0eade868a52c72d70d7f4ee9e7e1416457036
+          if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+          git -C source checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Checkout failed' }
+      - name: Require active Microsoft Defender before processing candidate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $s = Get-MpComputerStatus
+          if (-not ($s.AMServiceEnabled -and $s.AntivirusEnabled -and $s.RealTimeProtectionEnabled)) {
+            throw 'Microsoft Defender active protection unavailable; no candidate will be distributed.'
+          }
+          Update-MpSignature -ErrorAction Stop
+          $s = Get-MpComputerStatus
+          if ($s.DefenderSignaturesOutOfDate) { throw 'Defender signatures outdated' }
+          $s | Select-Object AMServiceEnabled,AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated | Format-List
+          $started = (Get-Date).ToUniversalTime().ToString('o')
+          "VOLT_REVIEW_STARTED=$started" >> $env:GITHUB_ENV
+      - name: Download fixed Windows wheel candidates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $py = Join-Path $env:RUNNER_TOOL_CACHE 'Python\3.14.10\x64\python.exe'
+          if (-not (Test-Path $py)) { throw 'Exact reviewed CPython version not available' }
+          & $py -I -c "import sys, struct; assert sys.version_info[:3]==(3,14,10) and struct.calcsize('P')==8"
+          if ($LASTEXITCODE -ne 0) { throw 'Unexpected Python version' }
+          "VOLT_PY=$py" >> $env:GITHUB_ENV
+          @'
+          import json, pathlib, re
+          root=pathlib.Path("source")
+          m=json.loads((root/"audit/wheel-candidates.json").read_text(encoding="utf-8"))
+          assert len(m["packages"]) == 31
+          lines=[]
+          for p in m["packages"]:
+              assert re.fullmatch(r"[A-Za-z0-9_.-]+",p["name"])
+              assert re.fullmatch(r"[A-Za-z0-9_.+-]+",p["version"])
+              assert re.fullmatch(r"[a-f0-9]{64}",p["sha256"])
+              lines.append(f'{p["name"]}=={p["version"]} --hash=sha256:{p["sha256"]}')
+          pathlib.Path("candidate-requirements.txt").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          '@ | & $py -I -
+          if ($LASTEXITCODE -ne 0) { throw 'Invalid wheel manifest' }
+          & $py -I -m pip --isolated --disable-pip-version-check download --only-binary=:all: --no-deps --require-hashes --no-cache-dir --index-url https://pypi.org/simple --dest wheelhouse -r candidate-requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Wheel download failed' }
+          @'
+          import json, pathlib, hashlib
+          expected={p["wheel"]:p["sha256"] for p in json.loads(pathlib.Path("source/audit/wheel-candidates.json").read_text(encoding="utf-8"))["packages"]}
+          actual={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path("wheelhouse").iterdir() if p.is_file()}
+          assert actual==expected, "Exact candidate wheel inventory mismatch"
+          print("Exact wheel hashes confirmed:",len(actual))
+          '@ | & $py -I -
+          if ($LASTEXITCODE -ne 0) { throw 'Wheel integrity mismatch' }
+      - name: Scan candidate source and wheels before installing
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Start-MpScan -ScanType CustomScan -ScanPath (Resolve-Path 'source\review\0.7.5').Path
+          Start-MpScan -ScanType CustomScan -ScanPath (Resolve-Path 'wheelhouse').Path
+          $start = [datetime]::Parse($env:VOLT_REVIEW_STARTED).ToUniversalTime()
+          $hits = @(Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime.ToUniversalTime() -ge $start })
+          if ($hits.Count -gt 0) { throw 'Defender detected a threat during review. Distribution stopped.' }
+      - name: Compile without historical installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $venv = Join-Path $env:RUNNER_TEMP 'volt-review-venv'
+          & $env:VOLT_PY -I -m venv $venv
+          if ($LASTEXITCODE -ne 0) { throw 'Virtual environment failed' }
+          $py = Join-Path $venv 'Scripts\python.exe'
+          & $py -I -m pip --isolated --disable-pip-version-check install --no-index --find-links wheelhouse --only-binary=:all: --no-deps --require-hashes -r candidate-requirements.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Installation of fixed wheels failed' }
+          & $py -I -m pip check
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency check failed' }
+          $dist = Join-Path $env:GITHUB_WORKSPACE 'candidate'
+          $work = Join-Path $env:RUNNER_TEMP 'volt-build'
+          Set-Location source/review/0.7.5
+          & $py -I -m PyInstaller --clean --noconfirm --onedir --windowed --name VOLT --icon volt.ico --version-file version_info.txt --add-data 'volt.ico:.' --add-data 'licenses:licenses' --paths . --collect-submodules bleak.backends.winrt --collect-submodules winrt --distpath $dist --workpath $work --specpath $work volt_entry.py
+          if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
+          if (-not (Test-Path "$dist\VOLT\VOLT.exe")) { throw 'No candidate executable' }
+          $v = (Get-Item "$dist\VOLT\VOLT.exe").VersionInfo
+          if ($v.FileDescription -ne 'VOLT' -or $v.CompanyName -ne 'StudioKeppi') { throw 'Identity mismatch' }
+          $v | Select-Object FileDescription,CompanyName,FileVersion,ProductName,OriginalFilename | Format-List
+          Copy-Item README.md "$dist\VOLT\SOURCE-REVIEW-NOTICE.txt"
+          Copy-Item "$env:GITHUB_WORKSPACE\source\audit\wheel-candidates.json" "$dist\VOLT\wheel-candidates.json"
+          Copy-Item "$env:GITHUB_WORKSPACE\candidate-requirements.txt" "$dist\VOLT\candidate-requirements.txt"
+      - name: Scan complete compiled candidate and require no detections
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $s = Get-MpComputerStatus
+          if (-not ($s.AMServiceEnabled -and $s.AntivirusEnabled -and $s.RealTimeProtectionEnabled)) { throw 'Defender no longer active' }
+          $path = (Resolve-Path 'candidate\VOLT').Path
+          $before = @(Get-ChildItem $path -Recurse -File | Get-FileHash -Algorithm SHA256 | Sort-Object Path)
+          Start-MpScan -ScanType CustomScan -ScanPath $path
+          $start = [datetime]::Parse($env:VOLT_REVIEW_STARTED).ToUniversalTime()
+          $hits = @(Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime.ToUniversalTime() -ge $start })
+          if ($hits.Count -gt 0) { throw 'Defender detected a threat; candidate withheld.' }
+          $after = @(Get-ChildItem $path -Recurse -File | Get-FileHash -Algorithm SHA256 | Sort-Object Path)
+          if (Compare-Object $before $after -Property Path,Hash) { throw 'Candidate changed during scan' }
+          $after | ForEach-Object { "$($_.Hash.ToLowerInvariant())  $($_.Path.Substring($path.Length+1))" } | Set-Content -Encoding utf8 "$path\SHA256.txt"
+          Get-FileHash "$path\VOLT.exe" -Algorithm SHA256 | Format-List
+          'Analysis candidate only. Not approved for installation; no hardware tests, migration, installer or startup registration. No malware clearance is implied by a clean scan.' | Set-Content -Encoding utf8 "$path\MICROSOFT-REVIEW.txt"
+      - name: Upload analysis candidate only if previous checks passed
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: VOLT-0.7.5-Microsoft-review
+          path: candidate/VOLT/
+          if-no-files-found: error
+          retention-days: 1
