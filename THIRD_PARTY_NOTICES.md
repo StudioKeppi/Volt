@@ -6,4 +6,5 @@
 
 Este documento registra a procedência conhecida; não substitui os textos integrais de licença quando exigidos. Antes de publicar uma distribuição pública, conferir os avisos e a licença do código próprio.
 
+
 Original MIT license texts are included in `licenses/`. The separate license for VOLT original code is pending the author’s choice.
