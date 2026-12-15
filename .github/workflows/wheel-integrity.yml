@@ -1,0 +1,26 @@
+name: VOLT - Wheel integrity review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wheel-integrity.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - name: Fetch public audit files at exact revision
+        shell: pwsh
+        run: |
+          git init review
+          git -C review remote add origin https://github.com/StudioKeppi/Volt.git
+          git -C review fetch --depth=1 origin $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+          git -C review checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Checkout failed' }
+          Set-Location review
+          python -I audit/inspect_wheels.py
+          if ($LASTEXITCODE -ne 0) { throw 'Integrity review failed' }
