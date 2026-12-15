@@ -1,0 +1,45 @@
+name: VOLT - Security review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-review:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Retrieve the exact public source revision
+        shell: pwsh
+        run: |
+          git init source-review
+          git -C source-review remote add origin https://github.com/StudioKeppi/Volt.git
+          git -C source-review fetch --depth=1 origin $env:GITHUB_SHA
+          git -C source-review checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw "Could not retrieve source" }
+      - name: Inventory and parse source without executing it
+        shell: pwsh
+        run: |
+          @'
+          import ast, hashlib, pathlib, tokenize
+          root = pathlib.Path("source-review")
+          failures = []
+          count = 0
+          for p in sorted(root.rglob("*")):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix.lower() in {".py", ".pyw", ".ps1", ".c", ".cmd", ".ico", ".lib", ".res"}:
+                  print(hashlib.sha256(p.read_bytes()).hexdigest(), p.relative_to(root))
+              if p.suffix.lower() in {".py", ".pyw"}:
+                  try:
+                      with tokenize.open(p) as f:
+                          ast.parse(f.read(), filename=str(p))
+                      count += 1
+                  except (SyntaxError, UnicodeError) as exc:
+                      failures.append(str(exc))
+          print("Python source files parsed:", count)
+          print("This is an inventory and syntax check, not a malware scan or security approval.")
+          if failures:
+              print("\n".join(failures))
+              raise SystemExit(1)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { throw "Static check failed" }
