@@ -38,15 +38,25 @@ for item in manifest["packages"]:
             p = pathlib.PurePosixPath(n)
             if p.is_absolute() or ".." in p.parts or "\\" in n or ":" in n:
                 raise ValueError("Unsafe archive path")
-        records = [n for n in names if n.endswith(".dist-info/RECORD")]
+        # A wheel has one top-level distribution RECORD. Vendored wheels may
+        # contain nested .dist-info/RECORD files; those remain hashed as members.
+        records = [n for n in names if n.endswith(".dist-info/RECORD") and n.count("/") == 1]
         if len(records) != 1:
-            raise ValueError("Missing or multiple RECORDs")
+            raise ValueError(f"{name}: missing or multiple top-level RECORDs: {records}")
         record = records[0]
+        expected = "-".join(item["wheel"].split("-")[:2]) + ".dist-info/RECORD"
+        if record != expected:
+            raise ValueError(f"{name}: distribution RECORD mismatch: {record}")
+        nested_records = [n for n in names if n.endswith(".dist-info/RECORD") and n != record]
+        if nested_records:
+            print(json.dumps({"name": name, "nested_records": nested_records}))
         indexed = {}
         for row in csv.reader(io.StringIO(z.read(record).decode("utf-8"))):
             if len(row) != 3 or row[0] in indexed:
                 raise ValueError("Malformed RECORD")
             indexed[row[0]] = row[1:]
+        if set(indexed) - set(names):
+            raise ValueError(f"{name}: RECORD refers to missing members")
         for member in members:
             n = member.filename
             if n == record or n in {record+".jws", record+".p7s"}:
