@@ -1,0 +1,315 @@
+{
+  "status": "inventory only; release blocked",
+  "run_id": 49458465671,
+  "native_and_startup": [
+    {
+      "parent": "hidapi",
+      "native": "hid.cp314-win_amd64.pyd",
+      "sha256": "b4e8c06f2e823ac393fbef32351cdbc252d8fa4a56a490978bb8a6d624b4ab5c",
+      "size": 114176,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_avif.cp314-win_amd64.pyd",
+      "sha256": "5a11e1e5a381572355e3ecbcf65ff5a9f4a9876f65c7264a530a3b4d08fbe9e6",
+      "size": 7890432,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_imaging.cp314-win_amd64.pyd",
+      "sha256": "9ca27b1a45178437d9b57e0d3024ed535226f5150ff16fd2363d90171856f0d8",
+      "size": 2654208,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_imagingcms.cp314-win_amd64.pyd",
+      "sha256": "358c2378268f96e283c590e45a4c8864df0f5400814f1b84e555336a15484ee3",
+      "size": 272384,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_imagingft.cp314-win_amd64.pyd",
+      "sha256": "c999b975a2504bd79543167d9bf3b777041983296c49ab2b8b69328c2a002fe9",
+      "size": 2247168,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_imagingmath.cp314-win_amd64.pyd",
+      "sha256": "6741c4567501c127f78b41814e4bb9f748f4883c9bba4e1d536bae91df239746",
+      "size": 21504,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_imagingmorph.cp314-win_amd64.pyd",
+      "sha256": "8a37f56a4eac2d1f8b34b6a62935b4701b7165b9a4237bc63a1cc01b802c224c",
+      "size": 12288,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_imagingtk.cp314-win_amd64.pyd",
+      "sha256": "b4e95439db8008cdede934b11ae8984b48ebf658140cb243d48fe5751dd7b96e",
+      "size": 14336,
+      "pe_magic": true
+    },
+    {
+      "parent": "pillow",
+      "native": "PIL/_webp.cp314-win_amd64.pyd",
+      "sha256": "0a52c832b08413721f0bb09b7bdd496ef7b10e5e22a27e64a756f7daa184b425",
+      "size": 415744,
+      "pe_magic": true
+    },
+    {
+      "parent": "pip",
+      "native": "pip/_vendor/distlib/t32.exe",
+      "sha256": "6b4195e640a85ac32eb6f9628822a622057df1e459df7c17a12f97aeabc9415b",
+      "size": 97792,
+      "pe_magic": true
+    },
+    {
+      "parent": "pip",
+      "native": "pip/_vendor/distlib/t64-arm.exe",
+      "sha256": "ebc4c06b7d95e74e315419ee7e88e1d0f71e9e9477538c00a93a9ff8c66a6cfc",
+      "size": 182784,
+      "pe_magic": true
+    },
+    {
+      "parent": "pip",
+      "native": "pip/_vendor/distlib/t64.exe",
+      "sha256": "81a618f21cb87db9076134e70388b6e9cb7c2106739011b6a51772d22cae06b7",
+      "size": 108032,
+      "pe_magic": true
+    },
+    {
+      "parent": "pip",
+      "native": "pip/_vendor/distlib/w32.exe",
+      "sha256": "47872cc77f8e18cf642f868f23340a468e537e64521d9a3a416c8b84384d064b",
+      "size": 91648,
+      "pe_magic": true
+    },
+    {
+      "parent": "pip",
+      "native": "pip/_vendor/distlib/w64-arm.exe",
+      "sha256": "c5dc9884a8f458371550e09bd396e5418bf375820a31b9899f6499bf391c7b2e",
+      "size": 168448,
+      "pe_magic": true
+    },
+    {
+      "parent": "pip",
+      "native": "pip/_vendor/distlib/w64.exe",
+      "sha256": "7a319ffaba23a017d7b1e18ba726ba6c54c53d6446db55f92af53c279894f8ad",
+      "size": 101888,
+      "pe_magic": true
+    },
+    {
+      "parent": "psutil",
+      "native": "psutil/_psutil_windows.pyd",
+      "sha256": "0035450801bd7d938e9e146c5ec28e619cb5a5f4a18cdc53ac7e9734c7f94f78",
+      "size": 70656,
+      "pe_magic": true
+    },
+    {
+      "parent": "pyinstaller",
+      "native": "PyInstaller/bootloader/Windows-64bit-intel/run.exe",
+      "sha256": "581ea23eb35cee8f9df8835c892e91416df95ca629b1a6050289aea19390e08d",
+      "size": 311808,
+      "pe_magic": true
+    },
+    {
+      "parent": "pyinstaller",
+      "native": "PyInstaller/bootloader/Windows-64bit-intel/run_d.exe",
+      "sha256": "61569642ef07b9f3c730eb6f2ab21350e74062ff409ef200bad63d038c510387",
+      "size": 335360,
+      "pe_magic": true
+    },
+    {
+      "parent": "pyinstaller",
+      "native": "PyInstaller/bootloader/Windows-64bit-intel/runw.exe",
+      "sha256": "2291f269c3a3804fde1079462239e09a8b32fffbeeaa8f628a531faf5be77d41",
+      "size": 306688,
+      "pe_magic": true
+    },
+    {
+      "parent": "pyinstaller",
+      "native": "PyInstaller/bootloader/Windows-64bit-intel/runw_d.exe",
+      "sha256": "d85a1689b986222f6950f3ba878d791068725d789c1a8e4a783a520f788c4560",
+      "size": 329216,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/cli-32.exe",
+      "sha256": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb",
+      "size": 11776,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/cli-64.exe",
+      "sha256": "bbb3de5707629e6a60a0c238cd477b28f07f0066982fda953fa6fcec39073a4a",
+      "size": 14336,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/cli-arm64.exe",
+      "sha256": "b9a7d08da880dfac8bcf548eba4b06fb59b6f09b17d33148a0f6618328926c61",
+      "size": 13824,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/cli.exe",
+      "sha256": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb",
+      "size": 11776,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/gui-32.exe",
+      "sha256": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c",
+      "size": 11776,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/gui-64.exe",
+      "sha256": "3471b6140eadc6412277dbbefe3fef8c345a0f1a59776086b80a3618c3a83e3b",
+      "size": 14336,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/gui-arm64.exe",
+      "sha256": "e694f4743405c8b5926ff457db6fe7f1a12dec7c16a9c3864784d3f4e07ae097",
+      "size": 13824,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "native": "setuptools/gui.exe",
+      "sha256": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c",
+      "size": 11776,
+      "pe_magic": true
+    },
+    {
+      "parent": "setuptools",
+      "startup": "distutils-precedence.pth",
+      "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224",
+      "text": "import os; var = 'SETUPTOOLS_USE_DISTUTILS'; enabled = os.environ.get(var, 'local') == 'local'; enabled and __import__('_distutils_hack').add_shim(); \n"
+    },
+    {
+      "parent": "winrt-runtime",
+      "native": "winrt/_winrt.cp314-win_amd64.pyd",
+      "sha256": "5a20ac3ec2d05f33610b1138462e0e81a371103a8146da9a1ca0a93580f21573",
+      "size": 136192,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-runtime",
+      "native": "winrt/msvcp140.dll",
+      "sha256": "75872c426555ac8af55b5a7f6d4aea8831af74353b22612850a2bfc40e3b67e1",
+      "size": 567352,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Devices.Bluetooth",
+      "native": "winrt/_winrt_windows_devices_bluetooth.cp314-win_amd64.pyd",
+      "sha256": "728e6ec8bc932e4e5db27c4b67c35a64ba9f4cae8c41becdbd23e4040d7ef328",
+      "size": 348672,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Devices.Bluetooth.Advertisement",
+      "native": "winrt/_winrt_windows_devices_bluetooth_advertisement.cp314-win_amd64.pyd",
+      "sha256": "86fb8e6b0a6e11e961c765e8abcfd35849fc9482066fd79e162993aac4a754b1",
+      "size": 283648,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Devices.Bluetooth.Background",
+      "native": "winrt/_winrt_windows_devices_bluetooth_background.cp314-win_amd64.pyd",
+      "sha256": "616c466b2671edb63f42e44268fe18f6214c9303b702c76075e0385b4d7f25e0",
+      "size": 124416,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Devices.Bluetooth.GenericAttributeProfile",
+      "native": "winrt/_winrt_windows_devices_bluetooth_genericattributeprofile.cp314-win_amd64.pyd",
+      "sha256": "163f907394c9f97b3f051409815b8dbd86212e67c26984cf8f517a1b6d6f1c95",
+      "size": 676352,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Devices.Bluetooth.Rfcomm",
+      "native": "winrt/_winrt_windows_devices_bluetooth_rfcomm.cp314-win_amd64.pyd",
+      "sha256": "916a30a86699f4450c7d6e03f3a5b5452ad4afff100798736430ce51ac0e2bde",
+      "size": 164352,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Devices.Enumeration",
+      "native": "winrt/_winrt_windows_devices_enumeration.cp314-win_amd64.pyd",
+      "sha256": "4963f8bcf0251598f29fe388127c217bed5ea3bc061453efb0d285e8ea3b2582",
+      "size": 449024,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Devices.Radios",
+      "native": "winrt/_winrt_windows_devices_radios.cp314-win_amd64.pyd",
+      "sha256": "93757de7b8df0d71a6ec905346da9a9bb4ab346775f6eaeefc007c26cc578111",
+      "size": 102912,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Foundation",
+      "native": "winrt/_winrt_windows_foundation.cp314-win_amd64.pyd",
+      "sha256": "fd09a7493d58338ba12b0c04223868db03968b8497ee8070ecfcf0ab683df3b6",
+      "size": 351232,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Foundation.Collections",
+      "native": "winrt/_winrt_windows_foundation_collections.cp314-win_amd64.pyd",
+      "sha256": "24a4248ea194e5f3b3c71035e7b740b82bbbb11565ccc8c257a4ddcba3d3cdf5",
+      "size": 181760,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Security.Cryptography",
+      "native": "winrt/_winrt_windows_security_cryptography.cp314-win_amd64.pyd",
+      "sha256": "b8b49eca7f3d63d8f1098fe86d49e9927288098267d422d496677d85f4d43eb0",
+      "size": 61440,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Storage",
+      "native": "winrt/_winrt_windows_storage.cp314-win_amd64.pyd",
+      "sha256": "2ed991b85b7853b55293b67238e4c5c8b3878cb74d22729039e87f9256cbabba",
+      "size": 906752,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.Storage.Streams",
+      "native": "winrt/_winrt_windows_storage_streams.cp314-win_amd64.pyd",
+      "sha256": "e1acb51b6ac10bafc2bbd6561054fc794b8ad543ed9b57b85053b0c3a0310525",
+      "size": 427008,
+      "pe_magic": true
+    },
+    {
+      "parent": "winrt-Windows.System",
+      "native": "winrt/_winrt_windows_system.cp314-win_amd64.pyd",
+      "sha256": "86c02ba4160bccb574552a0d2d10de5ce22fff1b82020c823e66c14100174611",
+      "size": 786944,
+      "pe_magic": true
+    }
+  ],
+  "vendored_metadata": [],
+  "manual_review": []
+}
