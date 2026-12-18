@@ -66,3 +66,13 @@ The unit/GUI tests are simulated and do not exercise real Windows hardware. See 
 - See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the other dependencies.
 
 VOLT's original code has not yet been granted a separate public reuse license. Public visibility is not a grant of open-source rights; third-party components retain their own licenses. / O código próprio ainda não recebeu uma licença pública de reutilização. As licenças de terceiros permanecem válidas.
+
+---
+
+<!-- StudioKeppi shared signature -->
+<p align="center">
+  <a href="https://github.com/StudioKeppi"><img src="https://avatars.githubusercontent.com/u/368084327?v=4" alt="StudioKeppi avatar" width="64" height="64"></a><br>
+  <strong><a href="https://github.com/StudioKeppi">StudioKeppi</a></strong><br>
+  <sub>ARCHITECTURE · DESIGN · TECHNOLOGY</sub>
+</p>
+<!-- /StudioKeppi shared signature -->
